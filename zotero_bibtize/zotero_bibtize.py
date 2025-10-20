@@ -147,16 +147,6 @@ class BibEntry(object):
 
 class BibTexFile(object):
     """Bibtext file contents"""
-    def __init__(self, bibtex_file, key_format=None, omit_fields=None):
-        self.bibtex_file = bibtex_file
-        self.entries = []
-        self.key_map = collections.defaultdict(list)
-        for (index, entry) in enumerate(self.parse_bibtex_entries()):
-            bibentry = BibEntry(entry, key_format=key_format, 
-                                omit_fields=omit_fields)
-            self.entries.append(bibentry)
-            self.key_map[bibentry.key].append(index)
-        self.resolve_unambiguous_keys()
 
     def parse_bibtex_entries(self):
         """Parse entries from file."""
