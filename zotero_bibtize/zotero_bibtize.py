@@ -212,9 +212,10 @@ class BibTexFile(object):
 
     def resolve_unambiguous_keys(self):
         """Resolve ambiguous bibtex keys."""
-        for (key, indices) in self.key_map.items():
-            # do nothing if the key is unique already
-            if len(indices) == 1: continue
+        for key, indices in self.key_map.items():
+            # if only one entry has this key, no ambiguity to resolve
+            if len(indices) == 1: 
+                continue
             # otherwise append a-z / aa-zz to the key
             for (i, index) in enumerate(indices):
                 self.entries[index].key = key + self.num_to_char(i)
