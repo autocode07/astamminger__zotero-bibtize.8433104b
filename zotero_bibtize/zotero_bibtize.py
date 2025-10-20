@@ -189,10 +189,6 @@ class BibTexFile(object):
                     except StopIteration:
                         raise Exception("Unbalanced braces error during the "
                                         "parsing of entry {}".format(content))
-                    if next_char == '}':
-                        stack -= 1
-                    elif next_char == '{':
-                        stack += 1
                 bibtex_entries.append((start_index, next_index+1))
         return bibtex_entries
 
