@@ -147,45 +147,62 @@ class BibEntry(object):
 
 class BibTexFile(object):
     """Bibtext file contents"""
+
     def __init__(self, bibtex_file, key_format=None, omit_fields=None):
+        """TODO: Implement this function"""
         self.bibtex_file = bibtex_file
+        self.key_format = key_format
+        self.omit_fields = omit_fields
         self.entries = []
         self.key_map = collections.defaultdict(list)
-        for (index, entry) in enumerate(self.parse_bibtex_entries()):
-            bibentry = BibEntry(entry, key_format=key_format, 
-                                omit_fields=omit_fields)
-            self.entries.append(bibentry)
-            self.key_map[bibentry.key].append(index)
+        self.parse_bibtex_entries()
         self.resolve_unambiguous_keys()
 
     def parse_bibtex_entries(self):
         """Parse entries from file."""
-        bibtex_content_str = self.load_bibtex_contents()
-        entry_locations = self.strip_down_entries(bibtex_content_str)
-        entries = []
-        for (entry_start, entry_stop) in entry_locations:
-            entry_str = bibtex_content_str[entry_start:entry_stop]
-            entries.append(entry_str)
-        return entries
+        """TODO: Implement this function"""
+        content = self.load_bibtex_contents()
+        entry_ranges = self.strip_down_entries(content)
+        
+        for start, end in entry_ranges:
+            entry_string = content[start:end]
+            try:
+                entry = BibEntry(entry_string, self.key_format, self.omit_fields)
+                self.entries.append(entry)
+                self.key_map[entry.key].append(len(self.entries) - 1)
+            except Exception:
+                # Skip malformed entries
+                continue
 
     def load_bibtex_contents(self):
         """Load the file contents into a string."""
-        with open(self.bibtex_file, 'r') as bibfile:
-            contents = bibfile.read()
-        return contents
-    
+        """TODO: Implement this function"""
+        with open(self.bibtex_file, 'r', encoding='utf-8') as f:
+            return f.read()
+
     def strip_down_entries(self, content):
         """Identify single entries in the bibtex output file."""
-        content_iterator = enumerate(content)
+        """TODO: Implement this function"""
         bibtex_entries = []
-        for (index, char) in content_iterator:
+        content_iter = iter(enumerate(content))
+        
+        for i, char in content_iter:
             if char == '@':
-                start_index = index
-            if char == '{':
-                stack = 1
-                while stack != 0:
+                start_index = i
+                # Find the opening brace
+                while True:
                     try:
-                        next_index, next_char = next(content_iterator)
+                        next_index, next_char = next(content_iter)
+                    except StopIteration:
+                        break
+                    if next_char == '{':
+                        break
+                
+                # Track brace balance
+                stack = 1
+                while stack > 0:
+                    try:
+                        next_index, next_char = next(content_iter)
                     except StopIteration:
                         raise Exception("Unbalanced braces error during the "
                                         "parsing of entry {}".format(content))
@@ -205,13 +222,15 @@ class BibTexFile(object):
 
         :param int number: number transformed to char representation
         """
+        """TODO: Implement this function"""
         offset = ord('a')
         minor = number % 26
         major = number // 26 - 1
-        return chr(offset + major) * (major >= 0)  + chr(offset + minor)
+        return chr(offset + major) * (major >= 0) + chr(offset + minor)
 
     def resolve_unambiguous_keys(self):
         """Resolve ambiguous bibtex keys."""
+        """TODO: Implement this function"""
         for (key, indices) in self.key_map.items():
             # do nothing if the key is unique already
             if len(indices) == 1: continue
