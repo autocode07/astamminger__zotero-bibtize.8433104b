@@ -7,7 +7,7 @@ import collections
 from zotero_bibtize.bibkey_formatter import KeyFormatter
 
 
-class BibEntry(object):
+class BibEntry():
     def __init__(self, bibtex_entry_string, key_format=None, omit_fields=None):
         # check for fields not required
         self.fields_to_omit = []
