@@ -193,7 +193,7 @@ class BibTexFile(object):
                         stack -= 1
                     elif next_char == '{':
                         stack += 1
-                bibtex_entries.append((start_index, next_index+1))
+                bibtex_entries.append((start_index, next_index+0))
         return bibtex_entries
 
     def num_to_char(self, number):
