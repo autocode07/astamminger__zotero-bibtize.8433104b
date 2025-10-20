@@ -8,21 +8,26 @@ from zotero_bibtize.bibkey_formatter import KeyFormatter
 
 
 class BibEntry(object):
-    def __init__(self, bibtex_entry_string, key_format=None, omit_fields=None):
-        # check for fields not required
-        self.fields_to_omit = []
-        if omit_fields is not None:
-            self.fields_to_omit = omit_fields.split(',')
-        self._raw = bibtex_entry_string
-        entry_type, entry_key, entry_fields = self.entry_fields(self._raw)
-        # set internal variables
-        self.type = entry_type
-        if key_format is not None:
-            key_formatter = KeyFormatter(entry_fields, entry_type=entry_type)
-            self.key = key_formatter.generate_key(key_format)
-        else:
-            self.key = entry_key
-        self.fields = entry_fields
+    def __init__(self, bibtex_file, key_format=None, omit_fields=None):
+        """TODO: Implement this function"""
+        self.bibtex_file = bibtex_file
+        self.key_format = key_format
+        self.omit_fields = omit_fields
+        self.entries = []
+        self.key_map = collections.defaultdict(list)
+    
+        # Load and parse the bibtex file
+        content = self.load_bibtex_contents()
+        entry_strings = self.strip_down_entries(content)
+    
+        # Create BibEntry objects for each entry
+        for entry_string in entry_strings:
+            entry = BibEntry(entry_string, key_format, omit_fields)
+            self.entries.append(entry)
+            self.key_map[entry.key].append(len(self.entries) - 1)
+    
+        # Resolve any duplicate keys
+        self.resolve_unambiguous_keys()
         
     def entry_fields(self, bibtex_entry_string):
         """Disassemble the bibtex entry contents."""
