@@ -145,7 +145,7 @@ class BibEntry(object):
         return ",\n".join(content) + '\n}\n'
 
 
-class BibTexFile(object):
+class BibTexFile():
     """Bibtext file contents"""
     def __init__(self, bibtex_file, key_format=None, omit_fields=None):
         self.bibtex_file = bibtex_file
